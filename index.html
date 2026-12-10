@@ -944,17 +944,88 @@
         var ref = artRef(sp), img = dexSheetImgs[ref[0]];
         if (!img || !dexSheetReady[ref[0]]) return null;
         var cell = ref[1], sw = img.width / 3, sh = img.height / 2;
-        var cv = document.createElement("canvas"); cv.width = 440; cv.height = 440;
+        var W = 440, H = 440;
+        var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         var c2 = cv.getContext("2d");
-        c2.drawImage(img, (cell % 3) * sw, Math.floor(cell / 3) * sh, sw, sh, 0, 0, 440, 440);
+        c2.drawImage(img, (cell % 3) * sw, Math.floor(cell / 3) * sh, sw, sh, 0, 0, W, H);
         try {
-          var idata = c2.getImageData(0, 0, 440, 440), d = idata.data;
-          for (var i = 0; i < d.length; i += 4) {
-            var lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
-            var a = (236 - lum) / 86;
-            if (a < 0) a = 0; if (a > 1) a = 1;
-            a = a * a * (3 - 2 * a); // smoothstep: soft ink edge, hard paper cutoff
-            d[i] = 38; d[i + 1] = 36; d[i + 2] = 31; d[i + 3] = Math.round(a * 255);
+          var idata = c2.getImageData(0, 0, W, H), d = idata.data;
+          var N = W * H, barrier = new Uint8Array(N);
+          for (var i = 0; i < N; i++) {
+            var lum = 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2];
+            barrier[i] = lum < 215 ? 1 : 0;
+          }
+          function morph(src, r, dilate) {
+            var tmp = new Uint8Array(N), out = new Uint8Array(N), x, y, k, v;
+            for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+              v = dilate ? 0 : 1;
+              for (k = -r; k <= r; k++) {
+                var xx = Math.min(W - 1, Math.max(0, x + k)), s = src[y * W + xx];
+                if (dilate) { if (s) { v = 1; break; } } else if (!s) { v = 0; break; }
+              }
+              tmp[y * W + x] = v;
+            }
+            for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+              v = dilate ? 0 : 1;
+              for (k = -r; k <= r; k++) {
+                var yy = Math.min(H - 1, Math.max(0, y + k)), s2 = tmp[yy * W + x];
+                if (dilate) { if (s2) { v = 1; break; } } else if (!s2) { v = 0; break; }
+              }
+              out[y * W + x] = v;
+            }
+            return out;
+          }
+          function floodBg(blocked) {
+            var bg = new Uint8Array(N), stack = new Int32Array(N), sp2 = 0, x, y;
+            function push(idx) { if (!blocked[idx] && !bg[idx]) { bg[idx] = 1; stack[sp2++] = idx; } }
+            for (x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
+            for (y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
+            while (sp2 > 0) {
+              var idx = stack[--sp2], cx = idx % W, cy = (idx / W) | 0;
+              if (cx > 0) push(idx - 1);
+              if (cx < W - 1) push(idx + 1);
+              if (cy > 0) push(idx - W);
+              if (cy < H - 1) push(idx + W);
+            }
+            return bg;
+          }
+          function largest(sil) {
+            var seen = new Uint8Array(N), best = null, bestN = 0;
+            var stack = new Int32Array(N);
+            for (var s0 = 0; s0 < N; s0++) {
+              if (!sil[s0] || seen[s0]) continue;
+              var comp = [], sp2 = 0;
+              seen[s0] = 1; stack[sp2++] = s0;
+              while (sp2 > 0) {
+                var idx = stack[--sp2]; comp.push(idx);
+                var cx = idx % W, cy = (idx / W) | 0;
+                for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+                  var nx = cx + dx, ny = cy + dy;
+                  if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+                  var nidx = ny * W + nx;
+                  if (sil[nidx] && !seen[nidx]) { seen[nidx] = 1; stack[sp2++] = nidx; }
+                }
+              }
+              if (comp.length > bestN) { bestN = comp.length; best = comp; }
+            }
+            var out = new Uint8Array(N);
+            if (best) for (var j = 0; j < best.length; j++) out[best[j]] = 1;
+            return out;
+          }
+          /* Solid silhouette: seal the outline, flood the paper away from
+             the borders, keep the largest shape and fill its interior, so
+             white species do not collapse into hollow line art. */
+          var bg = floodBg(morph(barrier, 5, true));
+          var sil = new Uint8Array(N);
+          for (var i2 = 0; i2 < N; i2++) sil[i2] = bg[i2] ? 0 : 1;
+          sil = largest(sil);
+          var bg2 = floodBg(sil);
+          for (var i3 = 0; i3 < N; i3++) sil[i3] = bg2[i3] ? 0 : 1;
+          sil = largest(sil);
+          sil = morph(sil, 3, false);
+          for (var i4 = 0; i4 < N; i4++) {
+            d[i4 * 4] = 38; d[i4 * 4 + 1] = 36; d[i4 * 4 + 2] = 31;
+            d[i4 * 4 + 3] = sil[i4] ? 255 : 0;
           }
           c2.putImageData(idata, 0, 0);
         } catch (e) { return null; }
