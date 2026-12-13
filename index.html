@@ -32,8 +32,8 @@
         --panel: #faf6ea;
         --panel-2: #efe8d5;
         --ink: #2a2620;
-        --ink-soft: #6f675a;
-        --ink-faint: #a1987f;
+        --ink-soft: #514a3d;
+        --ink-faint: #756c58;
         --line: #d8cfb4;
         --line-soft: #e4dcc4;
         --shu: #b23a26;
@@ -42,7 +42,7 @@
         --shadow: 0 14px 34px rgba(42, 38, 32, .13);
         --serif: "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
         --sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
-        --tab-h: 66px;
+        --tab-h: 76px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -52,7 +52,7 @@
           --panel-2: #2e2a21;
           --ink: #ece3cb;
           --ink-soft: #b3a88d;
-          --ink-faint: #7d7561;
+          --ink-faint: #a79c82;
           --line: #403a2d;
           --line-soft: #353124;
           --shu: #d96a4e;
@@ -65,6 +65,7 @@
       html, body { margin: 0; }
       html { -webkit-text-size-adjust: 100%; }
       body {
+        font-size: 18px; line-height: 1.8;
         font-family: var(--sans);
         background:
           radial-gradient(1200px 500px at 50% -120px, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0)),
@@ -83,23 +84,23 @@
       .view[hidden] { display: none; }
       .view-head { margin: 6px 2px 18px; }
       .view-title {
-        font-family: var(--serif); font-weight: 800; font-size: 1.55rem;
+        font-family: var(--serif); font-weight: 800; font-size: 1.75rem;
         letter-spacing: .12em; margin: 0 0 8px; line-height: 1.4;
       }
       .view-title::after {
         content: ""; display: block; width: 44px; height: 2px;
         background: var(--shu); margin-top: 10px;
       }
-      .view-lead { color: var(--ink-soft); font-size: .92rem; line-height: 1.85; margin: 0; }
+      .view-lead { color: var(--ink-soft); font-size: 1.15rem; line-height: 1.85; margin: 0; }
 
       /* ---------- HUD (specimen-label chips) ---------- */
       .hud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
       .chip {
         background: var(--panel); border: 1px solid var(--line); border-radius: 3px;
-        padding: 7px 12px; font-size: .8rem; font-weight: 700; color: var(--ink-soft);
+        padding: 7px 12px; font-size: 1.08rem; font-weight: 700; color: var(--ink-soft);
         letter-spacing: .06em; display: inline-flex; align-items: baseline; gap: 7px;
       }
-      .chip b { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); font-weight: 800; }
+      .chip b { font-family: var(--serif); font-size: 1.28rem; color: var(--ink); font-weight: 800; }
       .chip.shu b { color: var(--shu); }
 
       /* ---------- Stage ---------- */
@@ -125,20 +126,20 @@
       .result-card canvas { width: 168px; max-width: 60vw; height: auto; }
       .result-new {
         display: inline-block; border: 1.5px solid var(--shu); color: var(--shu);
-        font-weight: 900; font-size: .74rem; border-radius: 3px; padding: 3px 10px; letter-spacing: .14em;
+        font-weight: 900; font-size: 1.02rem; border-radius: 3px; padding: 3px 10px; letter-spacing: .14em;
       }
       .result-new.repeat { border-color: var(--line); color: var(--ink-soft); }
-      .result-name { font-family: var(--serif); font-size: 1.65rem; font-weight: 800; letter-spacing: .06em; margin: 8px 0 2px; }
-      .result-stars { color: var(--shu); font-size: .95rem; letter-spacing: .3em; min-height: 1.4em; }
-      .result-flavor { color: var(--ink-soft); font-size: .9rem; line-height: 1.75; margin: 8px 0 12px; }
-      .result-lesson { text-align: left; font-size: .88rem; line-height: 1.8; color: var(--ink); }
+      .result-name { font-family: var(--serif); font-size: 1.9rem; font-weight: 800; letter-spacing: .06em; margin: 8px 0 2px; }
+      .result-stars { color: var(--shu); font-size: 1.18rem; letter-spacing: .3em; min-height: 1.4em; }
+      .result-flavor { color: var(--ink-soft); font-size: 1.15rem; line-height: 1.75; margin: 8px 0 12px; }
+      .result-lesson { text-align: left; font-size: 1.12rem; line-height: 1.8; color: var(--ink); }
       .result-lesson b { font-family: var(--serif); color: var(--shu-deep); }
 
       /* 朱の「要注意」印 */
       .stamp {
         position: absolute; top: 12px; right: 12px; z-index: 2;
         border: 2px solid var(--shu); color: var(--shu); border-radius: 4px;
-        font-family: var(--serif); font-weight: 800; font-size: .72rem;
+        font-family: var(--serif); font-weight: 800; font-size: 1rem;
         letter-spacing: .22em; padding: 4px 7px 4px 9px;
         transform: rotate(7deg); opacity: .88; pointer-events: none;
         background: color-mix(in srgb, var(--panel) 72%, transparent);
@@ -147,12 +148,12 @@
       /* ---------- Status & gauge ---------- */
       .status {
         min-height: 3.4em; display: flex; align-items: center; justify-content: center;
-        text-align: center; font-weight: 700; font-size: 1rem; line-height: 1.65;
+        text-align: center; font-weight: 700; font-size: 1.22rem; line-height: 1.65;
         padding: 14px 6px 4px;
       }
       .status .big { color: var(--shu); font-weight: 900; }
       .gauge-wrap { padding: 6px 2px 0; }
-      .gauge-labels { display: flex; justify-content: space-between; gap: 8px; font-size: .74rem; color: var(--ink-faint); font-weight: 700; letter-spacing: .05em; padding: 0 2px 6px; }
+      .gauge-labels { display: flex; justify-content: space-between; gap: 8px; font-size: 1.02rem; color: var(--ink-faint); font-weight: 700; letter-spacing: .05em; padding: 0 2px 6px; }
       .gauge-labels .mid { text-align: center; }
       .gauge {
         position: relative; height: 16px; border-radius: 999px;
@@ -173,7 +174,7 @@
       .controls { display: flex; gap: 10px; margin-top: 16px; }
       .btn {
         flex: 1; border: none; border-radius: 8px; cursor: pointer;
-        font-family: inherit; font-weight: 900; font-size: 1.05rem; letter-spacing: .08em;
+        font-family: inherit; font-weight: 900; font-size: 1.28rem; letter-spacing: .08em;
         padding: 16px 10px; min-height: 58px;
         transition: transform .08s, filter .15s, opacity .2s, background .2s;
       }
@@ -193,9 +194,9 @@
       }
       .howto summary {
         cursor: pointer; font-family: var(--serif); font-weight: 700; letter-spacing: .1em;
-        padding: 12px 0; font-size: .98rem; list-style-position: inside;
+        padding: 12px 0; font-size: 1.2rem; list-style-position: inside;
       }
-      .howto ol { margin: 0 0 14px; padding-left: 1.4em; line-height: 1.95; font-size: .92rem; color: var(--ink-soft); }
+      .howto ol { margin: 0 0 14px; padding-left: 1.4em; line-height: 1.95; font-size: 1.15rem; color: var(--ink-soft); }
       .howto b { color: var(--ink); }
 
       /* ---------- Dex (natural-history plates) ---------- */
@@ -208,13 +209,13 @@
       }
       .dex-card canvas { width: 100%; height: auto; border: 1px solid var(--line-soft); }
       .dex-no {
-        font-size: .68rem; letter-spacing: .24em; color: var(--ink-faint); font-weight: 700; margin-top: 10px;
+        font-size: .95rem; letter-spacing: .24em; color: var(--ink-faint); font-weight: 700; margin-top: 10px;
       }
-      .dex-name { font-family: var(--serif); font-weight: 800; font-size: 1.02rem; letter-spacing: .05em; margin-top: 2px; }
-      .dex-stars { color: var(--shu); font-size: .74rem; letter-spacing: .28em; margin-top: 3px; }
-      .dex-count { color: var(--ink-soft); font-size: .78rem; font-weight: 700; margin-top: 3px; }
+      .dex-name { font-family: var(--serif); font-weight: 800; font-size: 1.25rem; letter-spacing: .05em; margin-top: 2px; }
+      .dex-stars { color: var(--shu); font-size: 1.02rem; letter-spacing: .28em; margin-top: 3px; }
+      .dex-count { color: var(--ink-soft); font-size: 1.05rem; font-weight: 700; margin-top: 3px; }
       .dex-card.uncaught .dex-name { color: var(--ink-faint); }
-      .dex-detail { text-align: left; margin-top: 10px; font-size: .79rem; line-height: 1.65; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 9px; }
+      .dex-detail { text-align: left; margin-top: 10px; font-size: 1.08rem; line-height: 1.65; color: var(--ink-soft); border-top: 1px dashed var(--line); padding-top: 9px; }
       .dex-detail div { margin: 3px 0; overflow-wrap: break-word; }
       .dex-detail b { font-family: var(--serif); color: var(--ink); font-weight: 700; }
 
@@ -222,33 +223,33 @@
       .lesson-progress {
         font-family: var(--serif); font-weight: 700; letter-spacing: .08em;
         border: 1px solid var(--line); background: var(--panel); border-radius: 4px;
-        padding: 12px 16px; margin-bottom: 14px; font-size: .95rem;
+        padding: 12px 16px; margin-bottom: 14px; font-size: 1.18rem;
       }
-      .lesson-progress b { color: var(--shu); font-size: 1.15rem; }
+      .lesson-progress b { color: var(--shu); font-size: 1.35rem; }
       .lesson {
         position: relative; background: var(--panel); border: 1px solid var(--line);
         border-radius: 4px; padding: 18px 20px 14px; margin-bottom: 12px;
         box-shadow: 0 2px 8px rgba(42, 38, 32, .05);
       }
       .lesson h3 {
-        font-family: var(--serif); font-weight: 800; font-size: 1.18rem;
+        font-family: var(--serif); font-weight: 800; font-size: 1.4rem;
         letter-spacing: .06em; margin: 0 0 12px; padding-right: 76px; line-height: 1.45;
       }
       .lesson.locked h3 { color: var(--ink-faint); padding-right: 0; }
       .lesson-sec { margin: 0 0 12px; }
       .lesson-sec h4 {
-        font-family: var(--serif); font-size: .82rem; font-weight: 700; letter-spacing: .18em;
+        font-family: var(--serif); font-size: 1.1rem; font-weight: 700; letter-spacing: .18em;
         color: var(--shu-deep); margin: 0 0 4px;
       }
-      .lesson-sec p { margin: 0; font-size: .9rem; line-height: 1.85; color: var(--ink); overflow-wrap: break-word; }
-      .lesson-note { color: var(--ink-soft); font-size: .88rem; line-height: 1.8; margin: 0; }
+      .lesson-sec p { margin: 0; font-size: 1.15rem; line-height: 1.85; color: var(--ink); overflow-wrap: break-word; }
+      .lesson-note { color: var(--ink-soft); font-size: 1.12rem; line-height: 1.8; margin: 0; }
       .lesson canvas { width: 132px; height: auto; border: 1px solid var(--line-soft); display: block; margin-bottom: 10px; }
       .hotline {
         margin-top: 20px; border: 1px solid var(--line-soft); border-radius: 6px;
         background: var(--panel); padding: 16px 20px;
-        font-size: .9rem; line-height: 1.9; color: var(--ink-soft);
+        font-size: 1.15rem; line-height: 1.9; color: var(--ink-soft);
       }
-      .hotline h3 { font-family: var(--serif); color: var(--ink); font-size: 1rem; letter-spacing: .1em; margin: 0 0 8px; }
+      .hotline h3 { font-family: var(--serif); color: var(--ink); font-size: 1.22rem; letter-spacing: .1em; margin: 0 0 8px; }
       .hotline p { margin: 0; }
       .hotline b { color: var(--shu-deep); }
 
@@ -268,7 +269,7 @@
         font-family: inherit; color: var(--ink-faint);
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
         min-height: var(--tab-h); padding: 8px 2px 6px; position: relative;
-        font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+        font-size: 1rem; font-weight: 700; letter-spacing: .08em;
       }
       .tab-btn svg { width: 23px; height: 23px; display: block; }
       .tab-btn::before {
@@ -277,7 +278,7 @@
       }
       .tab-btn[aria-selected="true"] { color: var(--shu); }
       .tab-btn[aria-selected="true"]::before { width: 34px; }
-      .tab-btn .tab-count { font-family: var(--serif); font-size: .66rem; letter-spacing: .04em; }
+      .tab-btn .tab-count { font-family: var(--serif); font-size: .92rem; letter-spacing: .04em; }
 
       /* ---------- Fake prize popup (anti-fraud lesson prop) ---------- */
       .scam-pop {
@@ -293,17 +294,17 @@
       }
       .scam-head {
         background: linear-gradient(90deg, #e02020, #ff5a2e);
-        color: #fff; font-weight: 900; font-size: 1.05rem; padding: 10px 12px;
+        color: #fff; font-weight: 900; font-size: 1.28rem; padding: 10px 12px;
         letter-spacing: .06em;
       }
       .scam-body { padding: 18px 20px 20px; }
-      .scam-big { font-size: 1.55rem; font-weight: 900; color: #e02020; margin: 2px 0 8px; line-height: 1.35; }
-      .scam-mid { font-size: 1rem; font-weight: 700; line-height: 1.6; margin: 0 0 6px; }
-      .scam-small { font-size: .8rem; color: #8a6a3a; margin: 0 0 16px; }
+      .scam-big { font-size: 1.75rem; font-weight: 900; color: #e02020; margin: 2px 0 8px; line-height: 1.35; }
+      .scam-mid { font-size: 1.22rem; font-weight: 700; line-height: 1.6; margin: 0 0 6px; }
+      .scam-small { font-size: 1.08rem; color: #8a6a3a; margin: 0 0 16px; }
       .scam-ok {
         display: block; width: 100%; border: none; cursor: pointer;
         background: linear-gradient(180deg, #ffd23e, #f5a623); color: #5a3000;
-        font-family: inherit; font-weight: 900; font-size: 1.25rem;
+        font-family: inherit; font-weight: 900; font-size: 1.45rem;
         border-radius: 999px; padding: 14px 10px; min-height: 56px;
         box-shadow: 0 4px 0 #b8770a;
       }
@@ -314,18 +315,18 @@
         padding: 24px 24px 18px; max-width: 400px; width: 100%; margin: auto;
         box-shadow: var(--shadow); color: var(--ink);
       }
-      .reveal-card h2 { font-family: var(--serif); font-size: 1.28rem; font-weight: 800; letter-spacing: .04em; margin: 0 0 12px; line-height: 1.55; }
-      .reveal-card p { font-size: .94rem; line-height: 1.85; margin: 0 0 12px; color: var(--ink-soft); }
-      .reveal-card ul { margin: 0 0 16px; padding-left: 1.3em; font-size: .94rem; line-height: 1.85; }
+      .reveal-card h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 800; letter-spacing: .04em; margin: 0 0 12px; line-height: 1.55; }
+      .reveal-card p { font-size: 1.18rem; line-height: 1.85; margin: 0 0 12px; color: var(--ink-soft); }
+      .reveal-card ul { margin: 0 0 16px; padding-left: 1.3em; font-size: 1.18rem; line-height: 1.85; }
 
       @media (max-width: 480px) {
         .wrap { padding-left: 12px; padding-right: 12px; }
-        .view-title { font-size: 1.38rem; }
+        .view-title { font-size: 1.6rem; }
         .dex { grid-template-columns: repeat(2, 1fr); gap: 10px; }
         .controls { gap: 8px; }
-        .btn { font-size: .98rem; padding: 15px 6px; }
+        .btn { font-size: 1.2rem; padding: 15px 6px; }
         .lesson { padding: 16px 16px 12px; }
-        .status { font-size: .95rem; }
+        .status { font-size: 1.18rem; }
       }
     </style>
   </head>
